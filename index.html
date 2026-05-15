@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keep Sierra Leone Clean</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">♻️</span>
+        <span class="logo-text">CleanSL</span>
+      </div>
+      
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Report</a>
+        <a href="#">About</a>
+        <a href="#">Community</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <div class="nav-right">
+        <!-- Language Toggle -->
+        <div class="language-toggle">
+          <button onclick="setLanguage('en')" class="lang-btn active" id="lang-en">EN</button>
+          <button onclick="setLanguage('krio')" class="lang-btn" id="lang-krio">Kri</button>
+        </div>
+        
+        <button class="btn-secondary">Login</button>
+        <button class="mobile-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 id="hero-title">Keep Sierra Leone Clean</h1>
+      <p id="hero-subtitle">Report waste problems in your community.
+         Together, we can create a cleaner Sierra Leone.</p>
+      
+      <div class="hero-buttons">
+        <button class="btn-primary large" onclick="startVoiceReport()">
+          <span class="voice-icon">🎤</span> Speak Your Report
+        </button>
+        <button class="btn-primary large" onclick="document.getElementById('report-section').scrollIntoView({ behavior: 'smooth' })">
+          Report Now
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({ behavior: 'smooth' })">
+          Learn More
+        </button>
+      </div>
+
+      <div class="voice-hint">
+        Supports English & Krio • Tap microphone to speak
+      </div>
+      
+      <div class="stats">
+        <div>500+ Reports</div>
+        <div>200+ Volunteers</div>
+        <div>50 Communities</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple Steps to Make a Difference</h2>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">📸</div>
+          <h3>Report Waste</h3>
+          <p>Spot illegal dumping or overflowing bins? Report instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📤</div>
+          <h3>Upload Photos</h3>
+          <p>Provide visual evidence to help authorities act faster.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📍</div>
+          <h3>Find Disposal Points</h3>
+          <p>Locate nearest waste disposal and recycling centers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT SECTION -->
+  <section class="report-cta" id="report-section">
+    <div class="container">
+      <h2>Ready to Make Your Community Cleaner?</h2>
+      <form class="report-form">
+        <div class="form-grid">
+          <input type="text" placeholder="Your Name" required>
+          <input type="tel" placeholder="Phone Number" required>
+        </div>
+        <textarea placeholder="Describe the waste problem (location, type, urgency...)" rows="5" required></textarea>
+        <button type="submit" class="btn-primary large">Submit Report</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="logo">
+          <span class="logo-icon">♻️</span>
+          <span class="logo-text">CleanSL</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+        <p>© 2026 Keep Sierra Leone Clean Initiative</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Language Toggle
+    function setLanguage(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      if (lang === 'en') {
+        document.getElementById('lang-en').classList.add('active');
+      } else {
+        document.getElementById('lang-kri').classList.add('active');
+      }
+      // Future: Add full translation logic here
+    }
+
+    // Voice Report Function
+    function startVoiceReport() {
+      if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = 'en-US';   // Change to 'kri' when supported
+        
+        recognition.onresult = function(event) {
+          const transcript = event.results[0][0].transcript;
+          alert("Voice Report Captured:\n\n" + transcript + "\n\n(You can now attach this to your report)");
+        };
+        
+        recognition.onerror = function() {
+          alert("Voice recognition failed. Please use the form below.");
+        };
+        
+        recognition.start();
+      } else {
+        alert("Voice recognition is not supported in this browser. Please type your report.");
+      }
+    }
+
+    // Set default language
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+    });
+  </script>
+
+</body>
+</html>
